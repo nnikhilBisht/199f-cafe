@@ -7,7 +7,6 @@
     "pizza-pasta": ["plain-pizza.webp", "A cheese pizza with fresh basil in a skillet"],
     "chinese": ["chowmein.webp", "A bowl of chowmein with onion rings and green peppers"],
     "snacks": ["thread-paneer.webp", "Crispy thread paneer sticks with two dips"],
-    "plates-bowls": ["../dishes/paneer-steak.webp", "Grilled paneer on rice in a creamy tomato sauce with vegetables"],
     "bakery": ["chocolate-dessert.webp", "A chocolate dessert at the cafe", "Photo: Divesh Verma, via Google Maps"]
   };
   var seen = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {

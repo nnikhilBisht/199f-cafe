@@ -114,3 +114,8 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.035em; }
 .seat-options input:checked + span, .stepper button:hover { background: var(--nyx-grad-btn) !important; border-color: transparent !important; color: #fff !important; }
 .skip-link { background: #8079ff !important; color: #fff !important; }
 .text-link, .menu-note a, .art-note a, .visit-details a, .credits a { color: #a6a1ff !important; }
+
+/* plain-type name in place of the old badge (menu page) */
+.menu-card-wordmark { width: auto !important; height: auto !important; margin: 0 auto 0.4rem !important; border-radius: 0 !important; box-shadow: none !important; color: var(--cream, #f7f6f1); font: 600 1.25rem/1 "Montserrat", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+.footer-wordmark { margin: 0 0 0.6rem; color: #f7f6f1; font: 600 1.7rem/1 "Montserrat", sans-serif; letter-spacing: -0.04em; }
+.footer-wordmark em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: 0; background: linear-gradient(100deg, #8079ff 10%, #ff8a5b 50%, #8079ff 90%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }

@@ -4,25 +4,15 @@
   "use strict";
   var PHOTOS = {
     "Cappuccino": ["199f/cappuccino.webp", "A cappuccino with 199°F drawn in the foam"],
-    "Latte": ["dishes/latte-art.webp", "Two coffees in blue cups with latte art"],
-    "Classic Mint Mojito": ["dishes/mojito-glass.webp", "A mint mojito with lime and crushed ice"],
+    "Classic Mint Mojito": ["199f/mint-mojito.webp", "A mint mojito with lime and fresh mint"],
     "Oreo Shake": ["199f/oreo-shake-glass.webp", "An Oreo shake topped with ice cream and an Oreo biscuit"],
     "Plain Pizza": ["199f/plain-pizza.webp", "A plain cheese pizza in a skillet"],
     "Veg Pizza": ["199f/veg-pizza.webp", "A veg pizza with peppers and onion in a skillet"],
-    "Red Pasta": ["dishes/red-sauce-penne.webp", "Red sauce penne with basil and cheese"],
-    "White Sauce Pasta": ["dishes/white-sauce-penne.webp", "White sauce penne with olives and garlic bread"],
+    "White Sauce Pasta": ["199f/white-pasta.webp", "Creamy white sauce pasta with olives and jalapeños"],
     "Gravy Manchurian": ["199f/manchurian.webp", "Gravy manchurian with onion rings in a white bowl"],
     "Chowmein": ["199f/chowmein.webp", "A bowl of chowmein with onion rings"],
     "Salted Fries": ["199f/fries.webp", "A bowl of salted fries"],
-    "Thread Paneer": ["199f/thread-paneer.webp", "Crispy thread paneer sticks with two dips"],
-    "Brownie": ["dishes/brownie-ice-cream.webp", "A walnut brownie with vanilla ice cream and chocolate sauce"],
-    "Aglio Olio": ["dishes/aglio-olio.webp", "Spaghetti with vegetables and microgreens, with garlic toast"],
-    "Steamed Momos": ["dishes/steamed-momos.webp", "Steamed momos with salad and a red chutney"],
-    "Momos Two Ways": ["dishes/momos-two-ways.webp", "Steamed and fried momos with chutney"],
-    "Chilli Fries": ["dishes/chilli-fries.webp", "Chilli fries tossed with peppers and spring onion"],
-    "Paneer Steak": ["dishes/paneer-steak.webp", "Grilled paneer on rice in a creamy tomato sauce"],
-    "Rice Bowl": ["dishes/rice-pasta-bowl.webp", "A bowl of vegetable rice with garlic toast and salad"],
-    "Fruit Platter": ["dishes/fruit-platter.webp", "A platter of sliced fresh fruit"]
+    "Thread Paneer": ["199f/thread-paneer.webp", "Crispy thread paneer sticks with two dips"]
   };
 
   function thumb(name) {

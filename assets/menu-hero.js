@@ -52,11 +52,10 @@
     wrap.className = "cf-mhero container";
     wrap.innerHTML =
       '<div class="cf-cover">' +
-        '<img class="cf-cover-logo" src="./brand/199f-logo-192.webp" alt="" width="84" height="84">' +
         '<p class="cf-cover-kicker">199°F Cafe · Mall Road, Solan</p>' +
         '<h1 class="cf-cover-title" id="cf-menu-title">Menu</h1>' +
         '<p class="cf-cover-rule" aria-hidden="true"><span></span>✦<span></span></p>' +
-        '<p class="cf-cover-line">Every dish on it is vegetarian.<br>Open daily from 10 am (Mon–Tue from 11 am).</p>' +
+        '<p class="cf-cover-line">Coffee, pizza, pasta, Chinese and snacks.<br>Open daily from 10 am (Mon–Tue from 11 am).</p>' +
         '<p class="cf-cover-status' + (open ? " is-open" : "") + '"><span class="cf-dot" aria-hidden="true"></span>' + (open ? "Open now" : "Closed now · " + opensLabel()) + '</p>' +
         '<p class="cf-cover-actions"><a class="button button-zomato" href="https://www.zomato.com/solan/199f-cafe-solan-locality/order" target="_blank" rel="noopener noreferrer"><span class="zomato-dot" aria-hidden="true"></span>Order on Zomato<span class="cf-sr"> (opens Zomato in a new tab)</span></a></p>' +
       '</div>' +
