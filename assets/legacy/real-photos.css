@@ -1,0 +1,120 @@
+/* 199°F Cafe: real-photo art and motion layer.
+   Sits on top of styles-CTPnYNbl.css (the original site styles). */
+
+/* ---------- Intro loader ---------- */
+.loader{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:var(--plum-deep)}
+.motion .loader{display:grid}
+.loader-inner{display:grid;justify-items:center;gap:1.25rem}
+.loader-inner img{width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px var(--brass),0 0 60px rgba(220,184,119,.35)}
+.loader-word{font:400 clamp(1.6rem,4vw,2.4rem)/1 var(--display);color:var(--rose);overflow:hidden}
+
+/* ---------- Custom cursor (mouse only) ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:250;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--rose);pointer-events:none;display:none;place-items:center;mix-blend-mode:normal;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),background-color .3s}
+@media (hover:hover) and (pointer:fine){.motion .cursor{display:grid}}
+.cursor-label{font:700 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--plum-deep);opacity:0;transition:opacity .2s}
+.cursor.is-view{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cursor.is-view .cursor-label{opacity:1}
+.cursor.is-link{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(220,184,119,.25)}
+
+/* ---------- Header ---------- */
+.site-header{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.site-header.is-hidden{transform:translateY(-100%)}
+.site-nav a:not(.header-call){position:relative}
+.site-nav a:not(.header-call):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.site-nav a:not(.header-call):hover:after{transform:scaleX(1);transform-origin:left}
+@media (max-width:760px){.site-nav a:not(.header-call):after{display:none}}
+.button{will-change:transform}
+
+/* ---------- Hero: real photos ---------- */
+.hero-media{position:absolute;z-index:1;top:calc(var(--header) + 2vh);bottom:5vh;right:max(var(--gutter),calc((100vw - var(--max)) / 2));width:min(38vw,500px);display:grid;place-items:center}
+.hero-arch{position:relative;width:80%;aspect-ratio:3 / 4.1;max-height:100%}
+.hero-slides{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 28px 28px;background:var(--plum-raised);box-shadow:0 60px 120px -50px #000}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.hero-slide.is-active{opacity:1}
+.hero-slides:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,13,24,.55),transparent 45%);pointer-events:none}
+.hero-arch-ring{position:absolute;inset:-14px;border:1.5px solid var(--brass);border-radius:999px 999px 38px 38px;pointer-events:none}
+.hero-polaroid{position:absolute;z-index:2;width:clamp(110px,11vw,168px);margin:0;padding:8px 8px 6px;border-radius:6px;background:var(--milk);box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.hero-polaroid img{display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;border-radius:2px}
+.hero-polaroid figcaption{padding:6px 0 2px;text-align:center;font:700 .66rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.hero-polaroid.p1{left:-6%;top:10%;rotate:-9deg}
+.hero-polaroid.p2{right:-8%;top:44%;rotate:7deg}
+.hero-polaroid.p3{left:2%;bottom:0;width:clamp(90px,8vw,128px);rotate:4deg}
+.hero-badge{position:absolute;z-index:3;right:4%;top:2%;width:clamp(64px,6vw,92px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px var(--brass),0 20px 40px -16px #000}
+.hero-badge img{width:100%;height:100%;border-radius:50%}
+@media (max-aspect-ratio:1/1){
+  .hero-media{top:calc(var(--header) + .5rem);bottom:auto;left:0;right:0;margin-inline:auto;width:min(80vw,400px);height:min(56svh,520px)}
+  .hero-arch{height:100%;width:auto}
+  .hero-polaroid{width:clamp(88px,24vw,130px)}
+  .hero-polaroid.p1{left:-4%}
+  .hero-polaroid.p2{right:-4%;top:30%}
+  .hero-polaroid.p3{display:none}
+}
+
+/* ---------- Ornaments and pattern bands (start hidden, JS draws them) ---------- */
+.motion .ornament-line{stroke-dashoffset:1}
+.motion .ornament-heart{opacity:0}
+.motion .topi-band{clip-path:inset(0 100% 0 0)}
+
+/* ---------- Hero first-paint states (JS animates them in) ---------- */
+.motion .hero-title .line>span{transform:translateY(115%)}
+
+.motion .hero-polaroid,.motion .hero-badge{opacity:0}
+.motion .hero-slides{clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px)}
+.motion .hero-arch-ring{opacity:0}
+
+/* ---------- Split-word headings ---------- */
+.split-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split-word>span{display:inline-block}
+
+/* ---------- Gallery ---------- */
+.gallery-card{transform-style:preserve-3d;will-change:transform;cursor:zoom-in}
+.gallery-card img{transform-origin:50% 50%}
+
+/* ---------- Menu: a real photo on a plate ---------- */
+.dish-photo{position:relative;margin:0;width:100%;aspect-ratio:1}
+.dish-photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 10px rgba(247,239,232,.1),0 0 0 11px rgba(209,169,96,.5),0 50px 80px -30px rgba(0,0,0,.75)}
+.dish-ring{position:absolute;inset:-22px;border:1.5px dashed rgba(209,169,96,.65);border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.dish-ring{animation:dish-spin 60s linear infinite}}
+@keyframes dish-spin{to{transform:rotate(360deg)}}
+.dish-photo img[src*="heart-pizza"]{object-position:50% 80%}
+.dish-photo img[src*="steamed-momos"]{object-position:50% 55%}
+.dish-photo img[src*="zucchini-fries"]{object-position:50% 62%}
+.dish-photo img[src*="nutella-blueberry"]{object-position:50% 60%}
+.rail-photo{z-index:2}
+.menu-panel{overflow:hidden}
+.has-rail .menu-panel{overflow:visible}
+
+/* ---------- Room: three arched windows of the real room ---------- */
+.room-art-wrap{position:relative;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(220,184,119,.14),transparent 70%),var(--plum-deep)}
+.room-arches{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:end;gap:clamp(.6rem,2.4vw,2.5rem);width:min(100% - 2 * var(--gutter),var(--max));height:100%;margin-inline:auto;padding-top:clamp(2rem,7vh,5rem)}
+.room-arch{position:relative;height:76%;margin:0;overflow:hidden;border:3px solid var(--brass);border-bottom:0;border-radius:999px 999px 0 0;background:var(--plum-raised);cursor:zoom-in}
+.room-arch.a2{height:100%}
+.room-arch img{display:block;width:100%;height:120%;object-fit:cover;will-change:transform}
+.room-arch:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,13,24,.6),transparent 40%);pointer-events:none}
+.room-photo{cursor:zoom-in}
+
+/* ---------- Find us: one real photo per route step ---------- */
+.find-photos{position:relative;width:100%;aspect-ratio:3 / 4;max-height:calc(100svh - var(--header) - 3rem);overflow:hidden;border:3px solid var(--brass);border-radius:999px 999px 28px 28px;background:var(--plum-raised);box-shadow:0 50px 100px -40px #000}
+.find-photo{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.1);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.find-photo.is-active{opacity:1;transform:scale(1)}
+.find-photo img{width:100%;height:100%;object-fit:cover}
+.find-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,13,24,.75),transparent 45%)}
+.find-photo figcaption{position:absolute;z-index:1;left:1.25rem;bottom:1.25rem;padding:.35rem .9rem;border-radius:999px;background:var(--rose);color:var(--plum-deep);font-weight:700;font-size:.95rem}
+.find-dots{position:absolute;z-index:2;right:1.25rem;bottom:1.6rem;display:flex;gap:6px}
+.find-dots span{width:8px;height:8px;border-radius:50%;background:rgba(247,239,232,.45);transition:width .4s,background-color .4s}
+.find-dots span.is-active{width:22px;border-radius:8px;background:var(--milk)}
+
+/* ---------- Lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:260;display:grid;place-items:center;align-content:center;gap:1rem;padding:4rem var(--gutter);background:rgba(20,13,24,.92);backdrop-filter:blur(6px)}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(92vw,1100px);max-height:78svh;width:auto;height:auto;border-radius:14px;box-shadow:0 40px 100px -30px #000}
+.lightbox-caption{color:var(--milk-soft);text-align:center;max-width:60ch}
+.lightbox-close{position:absolute;top:1rem;right:1rem;width:48px;height:48px;border:1.5px solid var(--milk-faint);border-radius:50%;background:transparent;color:var(--milk);font-size:1.8rem;line-height:1;cursor:pointer}
+.lightbox-close:hover{border-color:var(--milk)}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress{position:fixed;left:0;top:0;z-index:60;height:3px;width:100%;background:linear-gradient(90deg,var(--brass),var(--rose));transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .find-photo{transition:opacity .2s}
+}

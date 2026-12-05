@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | 199°F Cafe, Solan</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1d1322" />
+    <link rel="icon" href="./brand/favicon-64.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap" rel="stylesheet" />
+    <style>
+      :root{--plum:#1d1322;--plum-deep:#140d18;--milk:#f7efe8;--milk-soft:rgba(247,239,232,.74);--brass:#d1a960;--brass-line:rgba(209,169,96,.35);--rose:#dcb877;color-scheme:dark}
+      *{box-sizing:border-box}
+      html,body{height:100%;margin:0}
+      body{display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(220,184,119,.14),transparent 70%),var(--plum);color:var(--milk);font-family:"Mukta",system-ui,sans-serif;text-align:center}
+      main{position:relative;max-width:560px;padding:clamp(2rem,6vw,3.5rem);border:1px solid var(--brass-line);border-radius:28px;background:linear-gradient(160deg,rgba(44,30,51,.9),rgba(20,13,24,.9));box-shadow:0 50px 100px -50px #000}
+      main::after{content:"";position:absolute;inset:10px;border:1px solid rgba(209,169,96,.16);border-radius:20px;pointer-events:none}
+      img{width:120px;height:120px;border-radius:50%;animation:spin 1.2s cubic-bezier(.2,.8,.2,1) both,float 6s 1.2s ease-in-out infinite}
+      .code{margin:1rem 0 0;font-size:.8rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
+      h1{margin:.4rem 0 0;font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1}
+      p{color:var(--milk-soft);font-size:1.1rem}
+      .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.75rem}
+      a{display:inline-flex;align-items:center;min-height:50px;padding:0 1.5rem;border-radius:999px;font-weight:500;text-decoration:none;transition:background-color .2s,border-color .2s}
+      .primary{background:var(--rose);color:var(--plum-deep)}.primary:hover{background:var(--milk)}
+      .quiet{border:1.5px solid rgba(247,239,232,.45);color:var(--milk)}.quiet:hover{border-color:var(--milk)}
+      a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+      @keyframes spin{from{transform:scale(.4) rotate(-200deg);opacity:0}}
+      @keyframes float{50%{transform:translateY(-8px)}}
+      @media (prefers-reduced-motion:reduce){img{animation:none}}
+      :root{--plum-raised:#2c1e33;--display:"Rozha One",Georgia,serif;--body:"Mukta",system-ui,sans-serif}
+    </style>
+    <link rel="stylesheet" href="./assets/cursor.css" />
+    <script defer src="./assets/cursor.js"></script>
+  </head>
+  <body>
+    <main>
+      <img src="./brand/199f-logo-192.png" alt="199°F Cafe logo" width="120" height="120" />
+      <p class="code">Error 404</p>
+      <h1>This page went cold.</h1>
+      <p>The page you’re looking for isn’t here. The coffee is still at 199°F.</p>
+      <div class="actions">
+        <a class="primary" href="./">Back to the cafe</a>
+        <a class="quiet" href="./menu.html">See the menu</a>
+      </div>
+    </main>
+  </body>
+</html>
