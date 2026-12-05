@@ -12,8 +12,9 @@ Every result below was produced by running the tests, on 2026-12-06. Nothing is 
 | --- | --- | --- | --- |
 | Static checks | Local files | 30 | 0 |
 | Browser tests | Local copy (http://127.0.0.1) | 42 | 0 |
+| Browser tests | Live site (GitHub Pages) | 42 | 0 |
 
-## Browser tests (local copy)
+## Browser tests on the live site
 
 | # | Test case | Device / viewport | Expected | Actual | Pass/Fail | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +59,9 @@ Every result below was produced by running the tests, on 2026-12-06. Nothing is 
 | 39 | Booking form: date range and time slots | Desktop 1440 | dates from today; slots every 30 min within that day's hours | {"min":"2026-12-06","max":"2027-02-04","slots":["10:00 am","9:00 pm",23]} | Pass |  |
 | 40 | Booking form: valid request opens WhatsApp, says nothing is booked yet | Desktop 1440 | WhatsApp link with the details; message says the cafe still has to confirm | {"wa":"https://wa.me/919816584636?text=Hello 199°F Cafe! I'd like to book a table.\n\nName: Test Guest\nMobile: +91 98765 43210\nDate: Sunday, 6 December\nTime: 10:00 am\nGu","done":"Almost there, Test. WhatsApp should open with your request ready to send. Nothing is booked yet: send the message and wait for the cafe to reply. If WhatsApp doesn’t work for this number, please call the cafe. NameTest G"} | Pass |  |
 | 41 | 404 page renders with links home and to the menu | Desktop 1000 | heading plus two working links | {"h1":"This page went cold.","links":["./","./menu.html"]} | Pass |  |
-| 42 | Opening animation counts to 199°F and hands over to the page | Desktop 1440 | dial counting mid-way; removed after about 5 s; page scrolls | {"mid":{"n":"170","loader":true},"end":{"loader":false,"heroReady":true,"scrollLocked":false}} | Pass |  |
+| 42 | Opening animation counts to 199°F and hands over to the page | Desktop 1440 | dial counting mid-way; removed after about 5 s; page scrolls | {"mid":{"n":"164","loader":true},"end":{"loader":false,"heroReady":true,"scrollLocked":false}} | Pass |  |
+
+The same tests were also run on a local copy before publishing: 42 of 42 passed.
 
 ## Static checks (content and code)
 
