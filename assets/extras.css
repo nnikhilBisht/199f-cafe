@@ -247,10 +247,10 @@ button.button-quiet { background: transparent; color: var(--milk); border: 1.5px
 .cf-zomato-link:hover { background: rgba(226,55,68,.14); border-color: #e23744; }
 
 /* ================= Designer fixes ================= */
-/* 1. Logo text: "CAFE" sits on its own line above "FRIDAY" (they used to overlap) */
+/* 1. Logo text: "Cafe" sits on its own line above "199°F" (they used to overlap) */
 .wordmark-text { gap: .28rem; }
 .wordmark-cafe { margin: 0 0 0 .12em; color: var(--brass); font: 700 .62rem/1 var(--body); letter-spacing: .42em; text-transform: uppercase; text-shadow: none; }
-.wordmark-friday { margin-left: 0; line-height: 1; }
+.wordmark-name { margin-left: 0; line-height: 1; }
 
 /* 6. "Book a table" is a clear button in the header */
 .site-nav a[href="./#book"] { padding: .5rem 1rem; border: 1px solid var(--brass-line); border-radius: 999px; color: var(--milk); }

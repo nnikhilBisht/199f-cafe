@@ -309,31 +309,45 @@
       .fromTo(".hero .h-in", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, clearProps: "transform" }, 0.5);
   }
 
-  /* ---------- Loader: logo reveal, then the curtain lifts ---------- */
+  /* ---------- Loader: the water heats from 0 to 199°F on a dial, steam rises, the screen parts ---------- */
   (function loader() {
     var el = $(".loader");
     if (!el) return playHero();
     if (!root.classList.contains("intro-on")) { el.parentNode.removeChild(el); return playHero(); }
     el.classList.add("is-live");
     try { sessionStorage.setItem("f199-intro", "1"); } catch (e) {}
-    var words = split($(".loader-word")), num = $(".loader-num"), t = { v: 32 }, started = false;
-    gsap.set(words, { yPercent: 115 });
-    gsap.set(".loader-word", { opacity: 1 });
+    var q = function (s) { return el.querySelectorAll(s); }, one = function (s) { return el.querySelector(s); };
+    var num = one(".intro-num"), ticks = q(".intro-tick"), t = { v: 0 }, started = false, HEAT = 1.7;
     function start() {
       if (started) return; started = true;
       root.classList.remove("intro-on");
+      el.style.pointerEvents = "none";
       if (lenis) lenis.start();
       playHero();
     }
     var tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: function () { start(); if (el.parentNode) el.parentNode.removeChild(el); off(); } });
-    tl.to(".loader-logo", { clipPath: "circle(50% at 50% 50%)", rotate: 0, scale: 1, duration: 1.1, ease: "power3.inOut" })
-      .to(words, { yPercent: 0, duration: 0.8, stagger: 0.09 }, "-=0.45")
-      .to(".loader-meta", { opacity: 1, duration: 0.5 }, "<0.15")
-      .to(t, { v: 199, duration: 1.1, ease: "power2.inOut", onUpdate: function () { num.textContent = Math.round(t.v); } }, "<")
-      .to(".loader-bar i", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, "<")
-      .to(".loader-inner", { y: -28, opacity: 0, duration: 0.5, ease: "power2.in" }, "+=0.15")
-      .add(start, "-=0.1")
-      .to(el, { yPercent: -100, duration: 1.05, ease: "power4.inOut" }, "<");
+    tl.to(one(".intro-core"), { opacity: 1, scale: 1, duration: 0.6 })
+      .to(ticks, { opacity: 1, duration: 0.4, stagger: 0.006 }, "<")
+      .to(one(".intro-hint"), { opacity: 1, duration: 0.6 }, "<0.3")
+      // Heat the water: 0°F to 199°F while the dial fills and each tick lights as the arc passes it
+      .to(t, { v: 199, duration: HEAT, ease: "power2.inOut", onUpdate: function () { num.textContent = Math.round(t.v); } }, "-=0.35")
+      .to(one(".dial-fill"), { strokeDashoffset: 0, duration: HEAT, ease: "power2.inOut" }, "<")
+      .to(ticks, { stroke: "#a98aed", duration: 0.15, stagger: { each: HEAT / ticks.length, ease: "power2.inOut" } }, "<")
+      .to(one(".intro-temp"), { color: "#ff8a5b", duration: HEAT, ease: "power2.in" }, "<")
+      // At temperature: the label turns over and steam rises
+      .to(one(".intro-label-a"), { yPercent: -100, duration: 0.45, ease: "power3.inOut" })
+      .to(one(".intro-label-b"), { yPercent: -100, duration: 0.45, ease: "power3.inOut" }, "<")
+      .to(one(".intro-temp"), { scale: 1.05, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.inOut" }, "<")
+      .to(q(".intro-steam path"), { strokeDashoffset: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power2.out" }, "<")
+      .to(q(".intro-steam path"), { y: -12, opacity: 0, duration: 0.5, ease: "power1.in" })
+      // Out: the dial lifts away, a seam of light draws across, and the screen parts
+      .to(one(".intro-core"), { opacity: 0, y: -16, duration: 0.45, ease: "power2.in" }, "<0.1")
+      .to(one(".intro-hint"), { opacity: 0, duration: 0.3 }, "<")
+      .to(one(".intro-seam"), { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, "<0.15")
+      .add(start)
+      .to(one(".intro-top"), { yPercent: -100, duration: 1, ease: "power4.inOut" }, "+=0.02")
+      .to(one(".intro-bottom"), { yPercent: 100, duration: 1, ease: "power4.inOut" }, "<")
+      .to(one(".intro-seam"), { opacity: 0, duration: 0.35 }, "<");
     function hurry() { tl.timeScale(4); }
     var evs = ["pointerdown", "keydown", "wheel", "touchstart"];
     function off() { evs.forEach(function (n) { window.removeEventListener(n, hurry); }); }

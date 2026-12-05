@@ -2,7 +2,7 @@
 
 A website for **199°F Cafe**, a cafe on the ground floor of the SDC Commercial Complex, Mall Road, Solan (Himachal Pradesh), with big windows over the valley. The name comes from coffee: 199°F is within the range baristas brew at (195–205°F).
 
-> **A student project.** This is not the official website of 199°F Cafe. The menu, prices, hours, phone number and photos come from the cafe's public Zomato and Google Maps listings (December 2026). Ask the cafe before you publish it anywhere public.
+> **A student project.** This is not the official website of 199°F Cafe. The menu, prices, hours, phone number and most photos come from the cafe's public Zomato and Google Maps listings (December 2026). Ask the cafe before you publish it anywhere public.
 
 - **Pages:** Home (`index.html`), Menu (`menu.html`), Not found (`404.html`)
 - **Planned address:** https://nnikhilbisht.github.io/199f-cafe/ (not deployed yet)
@@ -53,12 +53,13 @@ The visual and motion system is taken from [nyx.today](https://nyx.today/) (dark
 
 ## Features
 
-### Opening animation: logo reveal
+### Opening animation: the water heats to 199°F
 ![Opening animation](docs/screenshots/opening.gif)
 
-- The 199°F badge opens out of a point while it turns into place, the wordmark rises word by word, and a thin violet line fills while the temperature counts up from **32°F to 199°F**.
-- The screen then lifts like a curtain straight into the hero's own entrance.
-- About 3.5 seconds. Any click, key, scroll or tap fast-forwards it. It plays once per browser tab (add `?intro` to the address to see it again) and never plays when "reduce motion" is on. If JavaScript fails, CSS and an 8-second timer remove it (`assets/home.js`, `assets/home.css`).
+- A dial with 60 ticks fades in, then the temperature counts up from **0°F to 199°F** while a violet-to-coral arc fills the dial and each tick lights as the arc passes it. The number warms from cream to coral.
+- At 199°F the label turns over from "Brewing" to "Brewed at 199°F", the number gives a small pulse and three wisps of steam rise.
+- The dial lifts away, a line of light draws across the middle and the screen parts top and bottom like a curtain, straight into the hero's own entrance.
+- About 5 seconds. Any click, key, scroll or tap fast-forwards it. It plays once per browser tab (add `?intro` to the address to see it again) and never plays when "reduce motion" is on. If JavaScript fails, CSS and an 8-second timer remove it (`assets/home.js`, `assets/home.css`).
 
 ### Motion (`assets/home.js`)
 - **Flowing ribbons:** behind the hero and the closing statement, translucent bands made of many fine strands curve across the screen and slowly twist, drawn on a canvas in silver, blue-grey, violet and lavender. They only animate while on screen.
@@ -161,7 +162,7 @@ Tested at 1440, 1280 and 375–390 px wide with no sideways scrolling and no con
 ├── brand/                Logo, favicon and the logo's SVG source
 ├── photos/
 │   ├── 199f/             Photos of 199°F Cafe (Google Maps and Zomato)
-│   ├── commune/          Extra food photos added for fun (taken at Cafe Commune, Dehradun)
+│   ├── dishes/           More food photos for the showcase, signatures and menu (not from 199°F's own listings)
 │   └── solan-*, pahari-* Free-licensed photos of Solan and a Pahari painting
 └── docs/screenshots/     Screenshots used in this README
 ```
