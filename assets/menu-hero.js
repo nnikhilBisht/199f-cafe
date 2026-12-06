@@ -1,5 +1,5 @@
 /* 199°F Cafe menu page: an opening laid out like the cover and contents page of a printed menu.
-   Left: the cover (logo, "Menu", opening hours). Right: the contents, one line per section (I to VII).
+   Left: the cover (name, "Menu", opening hours). Right: the contents, one line per section (I to VII).
    Middle: a tilted photo that changes to the section you point at, like flipping through prints.
    It sits beside the React-built header card, which is hidden by CSS, so the React build stays untouched. */
 (function () {

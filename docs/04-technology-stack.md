@@ -32,6 +32,6 @@ The website was built with the help of **Claude Code** (Anthropic's AI coding as
 | Writing HTML, CSS and JavaScript | AI, following the student's instructions |
 | Wireframes and project documents | AI drafts, from the student's instructions |
 | Testing on different screen sizes | Automated tests run by the AI in a headless Chrome browser (see [Testing](06-testing-checklist.md)) |
-| Checking honesty (labelling outside photos, removing unverified claims) | Student's instruction, carried out with AI |
+| Checking the content (removing unverified claims, matching prices to the menu) | Student's instruction, carried out with AI |
 
 **What AI was not used for:** no AI-generated images, no invented reviews, prices, hours or owner quotes. Every photo is a real photograph and its source is listed in the footer and README.

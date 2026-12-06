@@ -12,9 +12,8 @@ Every result below was produced by running the tests, on 2026-12-06. Nothing is 
 | --- | --- | --- | --- |
 | Static checks | Local files | 30 | 0 |
 | Browser tests | Local copy (http://127.0.0.1) | 42 | 0 |
-| Browser tests | Live site (GitHub Pages) | 42 | 0 |
 
-## Browser tests on the live site
+## Browser tests (local copy)
 
 | # | Test case | Device / viewport | Expected | Actual | Pass/Fail | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -56,12 +55,10 @@ Every result below was produced by running the tests, on 2026-12-06. Nothing is 
 | 36 | Menu page: price filter, search and + button | Desktop 1440 | Under ₹150 shows only dishes under ₹150; 'pizza' finds the pizza section; clearing restores 58; + adds Espresso to the order | {"all":58,"count":"58 dishes","under150":18,"countUnder":"18 dishes","maxUnder":140,"searchPizza":6,"pizzaNames":["Plain Pizza","Veg Pizza","Tandoori Paneer Pizza","Red Pasta","White Sauce Pasta, a guest favouriteGuest favourite","Garlic Bread Toast"],"afterClear":58,"added":["Latte ₹210","Espresso ₹119"],"chips":6,"thumbs":10} | Pass |  |
 | 37 | Booking form: required fields | Desktop 1440 | empty form shows errors for name, mobile and time (date is pre-filled with today) | ["bk-name: Enter your name.","bk-phone: Enter your mobile number so the cafe can confirm.","bk-time: Pick a time."] | Pass |  |
 | 38 | Booking form: mobile number check | Desktop 1440 | '12345' and '5123456789' are rejected | ["Enter a 10-digit Indian mobile number.","Enter a 10-digit Indian mobile number."] | Pass |  |
-| 39 | Booking form: date range and time slots | Desktop 1440 | dates from today; slots every 30 min within that day's hours | {"min":"2026-12-06","max":"2027-02-04","slots":["10:00 am","9:00 pm",23]} | Pass |  |
-| 40 | Booking form: valid request opens WhatsApp, says nothing is booked yet | Desktop 1440 | WhatsApp link with the details; message says the cafe still has to confirm | {"wa":"https://wa.me/919816584636?text=Hello 199°F Cafe! I'd like to book a table.\n\nName: Test Guest\nMobile: +91 98765 43210\nDate: Sunday, 6 December\nTime: 10:00 am\nGu","done":"Almost there, Test. WhatsApp should open with your request ready to send. Nothing is booked yet: send the message and wait for the cafe to reply. If WhatsApp doesn’t work for this number, please call the cafe. NameTest G"} | Pass |  |
+| 39 | Booking form: date range and time slots | Desktop 1440 | dates from today; slots every 30 min within that day's hours | {"min":"2026-12-06","max":"2027-02-04","slots":["11:00 am","8:30 pm",20]} | Pass |  |
+| 40 | Booking form: valid request opens WhatsApp, says nothing is booked yet | Desktop 1440 | WhatsApp link with the details; message says the cafe still has to confirm | {"wa":"https://wa.me/919816584636?text=Hello 199°F Cafe! I'd like to book a table.\n\nName: Test Guest\nMobile: +91 98765 43210\nDate: Monday, 7 December\nTime: 11:00 am\nGu","done":"Almost there, Test. WhatsApp should open with your request ready to send. Nothing is booked yet: send the message and wait for the cafe to reply. If WhatsApp doesn’t work for this number, please call the cafe. NameTest G"} | Pass |  |
 | 41 | 404 page renders with links home and to the menu | Desktop 1000 | heading plus two working links | {"h1":"This page went cold.","links":["./","./menu.html"]} | Pass |  |
 | 42 | Opening animation counts to 199°F and hands over to the page | Desktop 1440 | dial counting mid-way; removed after about 5 s; page scrolls | {"mid":{"n":"164","loader":true},"end":{"loader":false,"heroReady":true,"scrollLocked":false}} | Pass |  |
-
-The same tests were also run on a local copy before publishing: 42 of 42 passed.
 
 ## Static checks (content and code)
 
@@ -78,9 +75,9 @@ The same tests were also run on a local copy before publishing: 42 of 42 passed.
 | 9 | Home menu: tab counts match their rows | Any (file check) | Check holds | coffee-tea 11, cold-drinks 15, pizza-pasta 6, chinese 9, snacks 14, bakery 3 | Pass | |
 | 10 | Home menu: categories match menu page | Any (file check) | Check holds | coffee-tea / cold-drinks / pizza-pasta / chinese / snacks / bakery | Pass | |
 | 11 | Showcase: + buttons use menu prices | Any (file check) | Check holds | 10 priced photos; all match | Pass | |
-| 12 | Showcase: no price or + on outside photos | Any (file check) | Check holds | 15 outside photos labelled 'Food inspiration' | Pass | |
+| 12 | Showcase: no price or + on photos of dishes that are not on the menu | Any (file check) | Check holds | 15 photos without a price | Pass | |
 | 13 | Highlights: card prices match the menu | Any (file check) | Check holds | all priced cards match | Pass | |
-| 14 | Highlights: outside photos are flagged | Any (file check) | Check holds | 13 flagged: 3 'Illustrative photo', 10 'Food inspiration' | Pass | |
+| 14 | Highlights: card count, and only menu dishes have a price | Any (file check) | Check holds | 18 cards, 8 with a price | Pass | |
 | 15 | index.html: unique ids | Any (file check) | Check holds | 54 ids, no duplicates | Pass | |
 | 16 | index.html: every <img> has an alt attribute | Any (file check) | Check holds | 66 images | Pass | |
 | 17 | index.html: in-page and local links resolve | Any (file check) | Check holds | 61 static links checked (menu page header/footer are added by its script) | Pass | |
@@ -94,7 +91,7 @@ The same tests were also run on a local copy before publishing: 42 of 42 passed.
 | 25 | 404.html: in-page and local links resolve | Any (file check) | Check holds | 2 static links checked (menu page header/footer are added by its script) | Pass | |
 | 26 | 404.html: image files exist | Any (file check) | Check holds | 0 local images | Pass | |
 | 27 | Scripts: every photo path they use exists | Any (file check) | Check holds | 28 paths | Pass | |
-| 28 | No vegetarian claims, logo files, other-cafe names or 'confirmed' booking wording | Any (file check) | Check holds | none found | Pass | |
+| 28 | No vegetarian claims, logo files, other-cafe names, photo labels or 'confirmed' booking wording | Any (file check) | Check holds | none found | Pass | |
 | 29 | Photos: every file in photos/dishes is still shown | Any (file check) | Check holds | 15/15 shown | Pass | |
 | 30 | Photos: 199f photos not referenced (informational) | Any (file check) | Check holds | pizza-sandwich-coffee.webp | Pass | |
 

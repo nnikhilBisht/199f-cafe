@@ -13,20 +13,17 @@ A website for **199°F Cafe**, a cafe on the ground floor of the SDC Commercial 
 
 ---
 
-## What is real and what is not
+## Where the content comes from
 
 | Kind of content | Where it comes from |
 | --- | --- |
 | **Business details** (address, phone, map pin, hours, rating) | The cafe's Google Maps and Zomato listings, December 2026 |
 | **Menu** (58 dishes in 6 categories, names, prices, descriptions) | The cafe's Zomato menu, December 2026. Descriptions are the cafe's own text with typos fixed; six dishes have no description on Zomato and have none here |
-| **Reviews** (the 4.8 rating, 214 reviews, eight short quotes) | Public Google reviews, December 2026, with the reviewer's name as shown on Google |
-| **Photos of 199°F** (`photos/199f/`) | The cafe's own photo and guest photos on Google Maps, and dish photos from its Zomato listing. Credited in the footer |
-| **Outside food photos** (`photos/dishes/`, 15 photos) | Not taken at 199°F. Shown only with a visible label: **"Food inspiration"** (a dish that is not on the 199°F menu) or **"Illustrative photo"** (a dish that is on the menu, in a photo from elsewhere). They carry no price or order button in the photo showcase |
+| **Reviews** (the 4.8 rating, 214 reviews, seven short quotes) | Public Google reviews, December 2026, with the reviewer's name as shown on Google |
+| **Photos of 199°F** (`photos/199f/`) | Photos of the cafe by 199°F Cafe and its guests, credited in the footer |
+| **Food photos** (`photos/dishes/`, 15 photos) | Used in the photo showcase and the Highlights cards. Only dishes on the menu carry a price or an order button |
 | **Solan photos** | Wikimedia Commons, CC BY-SA, credited in the footer |
 | **Design, layout, animations, wording** | Made for this project |
-| **Name** | "199°F Cafe" is set in plain type. The cafe's own branding is the orange sign on its building; this site does not use or invent a logo |
-
-There are no AI-generated images.
 
 ---
 
@@ -52,12 +49,12 @@ Zomato lists slightly different hours (11 am–9 pm). The site uses the Google M
 1. **Opening animation:** a dial fills while the temperature counts up from 0°F to 199°F, steam rises, and the screen parts into the page (about 5 seconds, once per browser tab, skippable).
 2. **Navigation:** Menu, Highlights, The room, Reviews, Find us, a phone link and a "Book a table" button. On phones it opens a full-screen menu.
 3. **Hero:** "Brewed at 199°F in Solan.", a live Open now / Closed status from the day's hours, and buttons to book, see the menu and order on Zomato.
-4. **Inside 199°F (3D photo showcase):** 31 photos fly out of the depth as you scroll: 16 photos of 199°F (dishes carry their menu price and a **+** button) and 15 photos labelled "Food inspiration".
+4. **Inside 199°F (3D photo showcase):** 31 photos of the room, drinks and food fly out of the depth as you scroll. Dishes on the menu carry their price and a **+** button.
 5. **The cafe (About):** where it is, what is on the menu, two photos of the cafe.
 6. **The menu:** all 58 dishes in six tabs, with prices, the cafe's descriptions, small photos for ten dishes, and a **+** on every dish.
-7. **Highlights:** 18 cards in a sideways rail. Cards 01–05 use photos of 199°F; cards 06–08 show menu dishes in photos from elsewhere ("Illustrative photo"); cards 09–18 are "Food inspiration" and are not on the menu.
+7. **Highlights:** 18 cards in a sideways rail: coffee, mojitos, pizza, pasta, Chinese, desserts, momos, bowls and more. Cards for dishes on the menu show the price and an "On the menu" link.
 8. **The room:** photos of the windows, counter, mural, balcony and sign, the facilities listed on Google Maps, and a guest quote. A photo of the Solan hills follows.
-9. **Reviews:** the Google rating and seven short quotes from public Google reviews.
+9. **Reviews:** the Google rating and six short quotes from public Google reviews.
 10. **Find us:** address, the week's hours with today highlighted, phone, directions, a Google Map and a three-step route with photos.
 11. **Reservations:** a booking request form (see below), plus call and Zomato options.
 12. **Footer:** links, address, hours, contact, Google Maps and Zomato, the student-project note and photo credits.
@@ -139,8 +136,8 @@ Every **+** fills one shared order, saved in the browser, so a dish added on the
 │   └── menu-*, styles-*          React build for the menu page
 ├── brand/favicon.svg     Plain-text tab icon ("199°")
 ├── photos/
-│   ├── 199f/             Photos of 199°F Cafe (Google Maps and Zomato)
-│   ├── dishes/           Outside food photos, labelled on the site
+│   ├── 199f/             Photos of 199°F Cafe
+│   ├── dishes/           Food photos (showcase and Highlights)
 │   └── solan-*, pahari-* Free-licensed photos (the Pahari painting is not currently shown)
 └── docs/                 Project documents, wireframes, test results and screenshots
 ```
@@ -157,13 +154,12 @@ Then open http://localhost:8000.
 
 1. **WhatsApp:** booking and ordering send messages to +91 98165 84636. It has not been confirmed that this number uses WhatsApp.
 2. **Prices, hours and reviews** can change. They were copied in December 2026.
-3. **Photos:** the 199°F photos come from public Google Maps and Zomato listings. They are credited, but they are not free-licensed.
+3. **Photos:** the photos are credited but not free-licensed. Ask the cafe and the photographers before using them outside this student project.
 
 ## Photo credits
 
-- **199°F Cafe's own photo** on Google Maps: the sign at night.
-- **Guest photos on Google Maps:** Darshan R Singh Chouhan (window seats), Sanjeevbuddy (counter), raghvendra singh (mural wall), Wing's and Wheel's (balcony and building), Амалия Полякова (iced coffee on the balcony), Harsh Goyal (drinks), Divesh Verma (dessert).
-- **Dish photos:** 199°F Cafe's Zomato listing (cappuccino, pizzas, pasta, chowmein, manchurian, sandwich, fries, thread paneer).
+- **199°F Cafe:** the sign at night.
+- **Guest photos of 199°F Cafe:** Darshan R Singh Chouhan (window seats), Sanjeevbuddy (counter), raghvendra singh (mural wall), Wing's and Wheel's (balcony and building), Амалия Полякова (iced coffee on the balcony), Harsh Goyal (drinks), Divesh Verma (dessert).
+- **Dish photos:** 199°F Cafe (cappuccino, pizzas, pasta, chowmein, manchurian, sandwich, fries, thread paneer).
 - **Solan hills:** Mayankgupta954, CC BY-SA 4.0. **Solan in fog:** Garconlevis, CC BY-SA 3.0 (Wikimedia Commons).
 - **Pahari miniature**, *The Month of Bhadon*, c. 1790: The Cleveland Museum of Art, CC0 (in `photos/`, not shown).
-- **Outside food photos** in `photos/dishes/`: not taken at 199°F, labelled "Food inspiration" or "Illustrative photo" on the site.

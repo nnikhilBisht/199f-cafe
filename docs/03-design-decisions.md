@@ -33,10 +33,10 @@ The home page is one long page because most visitors arrive on a phone and scrol
 | Table request | Checks the input in the browser, offers only times when the cafe is open, then opens WhatsApp with the request |
 | Cursor | A ring-and-dot cursor only on devices with a mouse |
 
-## Honesty rules the design follows
+## Content rules the design follows
 
 - The site says on every page that it is a student project and not the cafe's official site.
-- Photos not taken at 199°F are labelled **"Food inspiration"** (not on the menu, no price) or **"Illustrative photo"** (a menu dish in a photo from elsewhere).
+- Only dishes on the cafe's menu carry a price or an order button.
 - No blanket dietary claim about the cafe as a whole, no claim that tables are confirmed, or anything else the public listings do not show.
 - Reviews are short quotes from public Google reviews, with the reviewer's name as shown on Google.
 - Prices and hours say where they come from and when they were copied.
